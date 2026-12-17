@@ -76,7 +76,7 @@ revolte:
         rid_1:
           type: WEB_SERVICE
           name: web_service
-          entryPoint: index.js
+          entryPoint: build/app.js
           properties:
             health: /health
             port: 8080
