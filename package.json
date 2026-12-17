@@ -1,29 +1,33 @@
 {
-  "name": "poddle-test1",
+  "name": "worksphere",
   "version": "1.0.0",
-  "description": "This is the repo used to test poddle",
-  "main": "index.js",
+  "description": "WorkSphere project and resource management",
+  "main": "build/app.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "npx tsc",
-    "start": "typeorm migration:run -d build/data-source.js && node build/app.js"
+    "test": "node --test test/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc && node scripts/build-ui.mjs",
+    "db:migrate": "node build/server/migrate.js",
+    "db:seed": "node build/server/seed.js",
+    "start": "node build/app.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.893.0",
-    "dotenv": "^17.2.3",
     "express": "^4.21.2",
-    "multer": "^2.0.2",
     "pg": "^8.20.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "reflect-metadata": "^0.2.2",
-    "typeorm": "^0.3.28",
-    "ws": "^8.18.3"
+    "typeorm": "^0.3.28"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
     "typescript": "^5.9.3"
   }
 }
