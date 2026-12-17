@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "port": 4173,
+  "install": [
+    {
+      "name": "Node dependencies",
+      "check": "test -x node_modules/.bin/tsc && test -x node_modules/.bin/esbuild",
+      "run": "env -i PATH=\"$PATH\" HOME=\"$(mktemp -d)\" npm ci"
+    }
+  ],
+  "services": [
+    {
+      "name": "Private preview PostgreSQL",
+      "check": "sh scripts/preview-db.sh ready",
+      "install": "test -x /usr/lib/postgresql/14/bin/initdb || (apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y postgresql-14)",
+      "start": "sh scripts/preview-db.sh start",
+      "ready": "sh scripts/preview-db.sh ready"
+    }
+  ],
+  "build": [
+    {
+      "name": "Build WorkSphere for preview",
+      "run": "env -i PATH=\"$PATH\" HOME=\"$(mktemp -d)\" sh -c 'node_modules/.bin/tsc --outDir .preview-build && node scripts/build-ui.mjs .preview-build'"
+    }
+  ],
+  "start": "exec env -i PATH=\"$PATH\" HOME=\"$(mktemp -d)\" PORT=\"$PORT\" HOST=0.0.0.0 NODE_ENV=production WORKSPHERE_PREVIEW=1 WORKSPHERE_JOBS=off PUBLIC_ORIGIN=\"https://4173-$REVOLTE_PREVIEW_DOMAIN\" PG_SOCKET=/tmp/worksphere-preview-pg/socket DATABASE_URL=postgresql://root@localhost:15432/worksphere_preview sh -c 'node .preview-build/server/migrate.js && exec node .preview-build/app.js'"
+}

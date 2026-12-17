@@ -22,7 +22,8 @@ export async function matches(password:string,hash:string) {
   const expected=Buffer.from(key ?? '', 'hex');
   return actual.length===expected.length && timingSafeEqual(actual,expected);
 }
-const cookieOptions = {httpOnly:true,sameSite:'lax' as const,secure:process.env.NODE_ENV==='production',path:'/'};
+const preview=process.env.WORKSPHERE_PREVIEW==='1';
+const cookieOptions = {httpOnly:true,sameSite:preview?'none' as const:'lax' as const,secure:preview||process.env.NODE_ENV==='production',partitioned:preview,path:'/'};
 function token(req:Request) { return req.headers.cookie?.match(/(?:^|;\s*)worksphere_session=([a-f0-9]{64})(?:;|$)/)?.[1]; }
 export async function signIn(db:DB,res:Response,userId:string) {
   const secret=randomBytes(32).toString('hex');

@@ -10,9 +10,12 @@ import { insights } from './insights.js';
 
 export function createApp(source:DataSource) {
   const app=express();
+  const frameAncestors=process.env.WORKSPHERE_PREVIEW==='1'
+    ? 'https://revolte.ai https://*.revolte.ai https://revolte.io https://*.revolte.io'
+    : "'none'";
   app.disable('x-powered-by');
   app.use((_req,res,next)=>{
-    res.set({'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','Content-Security-Policy':"default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; style-src 'self' 'unsafe-inline'"});
+    res.set({'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','Content-Security-Policy':`default-src 'self'; object-src 'none'; frame-ancestors ${frameAncestors}; base-uri 'none'; form-action 'self'; style-src 'self' 'unsafe-inline'`});
     next();
   });
   app.get(['/health','/user-vault/health'],(_req,res)=>res.json({success:true}));

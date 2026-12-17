@@ -1,5 +1,6 @@
 node_modules/
 build/
+.preview-build/
 .env
 .env.*
 !.env.example
