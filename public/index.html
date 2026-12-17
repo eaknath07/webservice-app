@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ed">
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/game.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">THE CLASSICS <span>01</span></p>
+        <h1>Tic Tac Toe</h1>
+        <p class="subtitle">Two players. Three in a row.</p>
+      </header>
+      <nav class="navigation" aria-label="Game navigation">
+        <a href="#play" aria-current="page">Play</a>
+        <a href="#history">History</a>
+      </nav>
+      <div id="play">
+        <section class="game" aria-label="Tic tac toe game" tabindex="-1">
+          <p class="status" id="status" role="status">Loading game…</p>
+          <div class="board" id="board" role="group" aria-label="Game board"></div>
+          <p class="error" id="error" role="alert" hidden></p>
+          <div class="actions">
+            <button type="button" class="new-game" id="new-game" disabled>New game</button>
+            <button type="button" class="retry" id="retry" hidden>Reload game</button>
+          </div>
+        </section>
+        <p class="note" id="save-note">Your latest game is saved automatically.</p>
+      </div>
+      <section class="game" id="history" aria-labelledby="history-title" tabindex="-1" hidden>
+        <h2 id="history-title">Game history</h2>
+        <p class="history-status" id="history-status" role="status"></p>
+        <ol class="history-list" id="history-list" reversed hidden></ol>
+        <div class="actions" id="history-actions" hidden>
+          <button type="button" class="retry" id="history-retry">Reload history</button>
+        </div>
+      </section>
+      <noscript>Enable JavaScript to play.</noscript>
+    </main>
+  </body>
+</html>

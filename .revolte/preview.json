@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "start": "node .preview-build/app.js",
+  "port": 4173,
+  "install": [
+    { "name": "Install dependencies", "check": "test -x node_modules/.bin/tsc && test -d node_modules/express", "run": "npm ci" }
+  ],
+  "build": [
+    { "name": "Compile the app", "run": "npm run build -- --outDir .preview-build" }
+  ]
+}

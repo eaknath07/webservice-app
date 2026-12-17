@@ -5,9 +5,9 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "npx tsc",
-    "start": "typeorm migration:run -d build/data-source.js && node build/app.js"
+    "test": "npm run build && node --test test/*.test.mjs",
+    "build": "tsc",
+    "start": "node build/app.js"
   },
   "keywords": [],
   "author": "",
